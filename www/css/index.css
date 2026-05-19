@@ -1,0 +1,67 @@
+label {
+    text-align: center;
+    display: block;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+/* Titres de section */
+.section-titre {
+    margin: 15px 10px 5px 10px;
+    font-size: 1rem;
+    font-weight: bold;
+    padding: 6px 12px;
+    border-radius: 8px;
+}
+
+.encours-titre {
+    background-color: #f0ad4e;
+    color: #fff;
+}
+
+.terminees-titre {
+    background-color: #5cb85c;
+    color: #fff;
+}
+
+/* Tâches en cours */
+.tache-en-cours a {
+    color: #333 !important;
+    font-weight: 500;
+}
+
+/* Tâches terminées — texte barré */
+.tache-terminee a {
+    color: #999 !important;
+    font-style: italic;
+}
+
+.tache-terminee s {
+    text-decoration: line-through;
+    color: #aaa;
+}
+
+/* Boutons */
+input[type="button"] {
+    margin-top: 8px;
+    border-radius: 8px;
+}
+
+/* Indications swipe */
+.tache-en-cours::after {
+    content: "← suppr  |  terminer →";
+    display: block;
+    font-size: 0.65rem;
+    color: #bbb;
+    text-align: right;
+    padding-right: 10px;
+}
+
+.tache-terminee::after {
+    content: "← suppr  |  remettre →";
+    display: block;
+    font-size: 0.65rem;
+    color: #bbb;
+    text-align: right;
+    padding-right: 10px;
+}

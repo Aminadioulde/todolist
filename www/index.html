@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ToDoList</title>
+    <!--<link rel="stylesheet" href="lib/jquery.mobile-1.4.5.min.css">-->
+    <link rel="stylesheet" href="lib/themes/samatheme.min.css" />
+    <link rel="stylesheet" href="lib/themes/jquery.mobile.icons.min.css" />
+    <link rel="stylesheet" href="lib/jquery.mobile.structure-1.4.5.min.css">
+    <link rel="stylesheet" href="css/index.css">
+    <script src="lib/jquery.min.js"></script>
+    <script src="lib/jquery.mobile-1.4.5.min.js"></script>
+    <script src="js/index.js"></script>
+</head>
+<body>
+    <div data-role="page" data-theme="b">
+        <div data-role="header">
+            <h1>ToDo List App</h1>
+        </div>
+
+        <div role="main" class="ui-content">
+            <form>
+                <label for="task">Ajouter une tâche</label>
+                <input type="text" id="task" >
+                <input type="button" value="Ajouter" onclick="ajouterTache()">
+                <input type="button" value="Réinitialiser" onclick="reinitialiser()">
+            </form>
+
+            <!-- Header En cours  -->
+            <h3 id="headerEnCours" class="section-titre encours-titre" style="display:none;">
+                 En cours
+            </h3>
+            <ul id="listeEnCours" data-role="listview" data-inset="true"></ul>
+
+            <!-- Header Terminées  -->
+            <h3 id="headerTerminees" class="section-titre terminees-titre" style="display:none;">
+                Terminées
+            </h3>
+            <ul id="listeTerminees" data-role="listview" data-inset="true"></ul>
+        </div>
+
+        <div data-role="footer" data-position="fixed">
+            <h1>DIC3 &copy; 2026</h1>
+        </div>
+    </div>
+</body>
+
+
+
+</html>
