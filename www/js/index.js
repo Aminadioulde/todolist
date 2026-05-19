@@ -2,7 +2,7 @@ $(document).on('pagecontainershow', function () {
     chargerTaches();
 });
 
-// ─── Données (localStorage) ────────────────────────────
+
 function getTaches() {
     return JSON.parse(localStorage.getItem('taches') || '[]');
 }
@@ -11,7 +11,7 @@ function sauvegarderTaches(taches) {
     localStorage.setItem('taches', JSON.stringify(taches));
 }
 
-// ─── Ajouter une tâche ─────────────────────────────────
+
 function ajouterTache() {
     var texte = $('#task').val().trim();
     if (texte === '') return;
@@ -24,13 +24,13 @@ function ajouterTache() {
     afficherTaches();
 }
 
-// ─── Réinitialiser SANS confirmation ──────────────────
+
 function reinitialiser() {
     sauvegarderTaches([]);
     afficherTaches();
 }
 
-// ─── Affichage ─────────────────────────────────────────
+
 function afficherTaches() {
     var taches = getTaches();
 
@@ -74,7 +74,7 @@ function chargerTaches() {
     afficherTaches();
 }
 
-// ─── Créer un élément li avec swipes ──────────────────
+
 function creerItem(tache, index, $liste, estTerminee) {
     var contenu = estTerminee
         ? '<s>' + tache.texte + '</s>'
@@ -85,7 +85,7 @@ function creerItem(tache, index, $liste, estTerminee) {
         .addClass(estTerminee ? 'tache-terminee' : 'tache-en-cours')
         .html('<a href="#">' + contenu + '</a>');
 
-    // Swipe LEFT → supprimer (sans confirmation)
+    // Swipe LEFT pour supprimer
     $li.on('swipeleft', function(e) {
         e.stopPropagation();
         var idx = parseInt($(this).attr('data-index'));
@@ -97,7 +97,7 @@ function creerItem(tache, index, $liste, estTerminee) {
         });
     });
 
-    // Swipe RIGHT → basculer entre En cours / Terminées
+    // Swipe RIGHT basculer entre En cours et Terminées
     $li.on('swiperight', function(e) {
         e.stopPropagation();
         var idx = parseInt($(this).attr('data-index'));
